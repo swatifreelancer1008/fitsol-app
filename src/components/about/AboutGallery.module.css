@@ -1,0 +1,748 @@
+
+/* ==========================================
+   FITSOL BRAND DESIGN TOKENS
+========================================== */
+
+.section {
+  --forest: #123f34;
+  --blue: #0786b7;
+  --bright-blue: #149ddb;
+  --green: #169650;
+  --muted: #64746b;
+
+  --image-width: 320px;
+  --image-height: 205px;
+  --image-gap: 10px;
+  --row-gap: 10px;
+  --slant: 32px;
+
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 0 32px;
+  scroll-margin-top: 110px;
+  background: transparent;
+}
+
+/* ==========================================
+   SHARED WEBSITE CONTAINER
+========================================== */
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 6%;
+}
+
+/* ==========================================
+   EDITORIAL HEADER
+========================================== */
+
+.header {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  color: #426b5c;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 28px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    var(--bright-blue),
+    var(--green)
+  );
+}
+
+.heading {
+  margin: 0;
+  color: var(--forest);
+
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+.heading span {
+  display: block;
+  margin-top: 3px;
+
+  color: var(--blue);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.introduction {
+  min-width: 0;
+  padding-left: 12px;
+  padding-bottom: 4px;
+}
+
+.introTitle {
+  margin: 0 0 10px;
+
+  color: var(--forest);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  max-width: 530px;
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.description strong {
+  color: #25624e;
+  font-weight: 600;
+}
+
+/* ==========================================
+   FULL-BLEED GALLERY
+========================================== */
+
+.galleryStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+
+  width: 100%;
+  overflow: hidden;
+
+  padding-block: 4px;
+}
+
+/* ==========================================
+   FADED GALLERY EDGES
+========================================== */
+
+.marqueeWindow {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+/* ==========================================
+   INFINITE ANIMATION
+========================================== */
+
+.track {
+  display: flex;
+  width: max-content;
+
+  animation: marqueeScroll
+    var(--duration, 50s)
+    linear infinite;
+
+  will-change: transform;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.imageGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  gap: var(--image-gap);
+  padding-right: var(--image-gap);
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Pause both rows when hovering */
+
+@media (hover: hover) {
+  .galleryStage:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.galleryStage:focus-within .track,
+.paused .track {
+  animation-play-state: paused;
+}
+
+/* ==========================================
+   PARALLELOGRAM IMAGE CARDS
+========================================== */
+
+.imageCard {
+  position: relative;
+  display: block;
+  flex: 0 0 var(--image-width);
+
+  width: var(--image-width);
+  height: var(--image-height);
+
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+
+  background: #dce9e2;
+  cursor: pointer;
+
+  /*
+    Top-left corner moves right.
+    Bottom-right corner moves left.
+    This creates the diagonal slash shape.
+  */
+
+  clip-path: polygon(
+    var(--slant) 0,
+    100% 0,
+    calc(100% - var(--slant)) 100%,
+    0 100%
+  );
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Image itself is not skewed */
+
+.galleryImage {
+  object-fit: cover;
+  object-position: center 25%;
+
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 400ms ease;
+
+  filter: saturate(0.94);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    150deg,
+    transparent 45%,
+    rgba(10, 47, 38, 0.3) 100%
+  );
+
+  opacity: 0.5;
+  transition: opacity 300ms ease;
+}
+
+/* ==========================================
+   IMAGE HOVER INTERACTION
+========================================== */
+
+.expandIcon {
+  position: absolute;
+  right: calc(var(--slant) + 12px);
+  bottom: 14px;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  background: rgba(15, 54, 45, 0.55);
+  backdrop-filter: blur(10px);
+
+  opacity: 0;
+  transform: translateY(6px);
+
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+@media (hover: hover) {
+  .imageCard:hover .galleryImage {
+    transform: scale(1.055);
+    filter: saturate(1.08);
+  }
+
+  .imageCard:hover .imageOverlay {
+    opacity: 1;
+  }
+
+  .imageCard:hover .expandIcon {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.imageCard:focus-visible {
+  outline: none;
+}
+
+.imageCard:focus-visible .expandIcon {
+  opacity: 1;
+  transform: translateY(0);
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   GALLERY FOOTER
+========================================== */
+
+.galleryFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding-top: 15px;
+}
+
+.footerCaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #426b5c;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.statusDot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.galleryControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.imageCount {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pauseButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--forest);
+  background: transparent;
+
+  border: 1px solid rgba(18, 63, 52, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.pauseButton:hover {
+  color: white;
+  background: var(--forest);
+}
+
+.pauseButton:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   FULLSCREEN LIGHTBOX
+========================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  color: white;
+  background: transparent;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(6, 27, 24, 0.96);
+  backdrop-filter: blur(12px);
+}
+
+.lightboxContent {
+  position: relative;
+
+  width: min(90vw, 1200px);
+  height: 82vh;
+  height: 82dvh;
+}
+
+.lightboxImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fullImage {
+  object-fit: contain;
+}
+
+.closeButton,
+.navigationButton {
+  position: absolute;
+  z-index: 10;
+
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  color: white;
+  background: rgba(18, 63, 52, 0.8);
+  cursor: pointer;
+
+  transition: background 200ms ease;
+}
+
+.closeButton:hover,
+.navigationButton:hover {
+  background: #0786b7;
+}
+
+.closeButton:focus-visible,
+.navigationButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.closeButton {
+  top: 0;
+  right: 0;
+}
+
+.previousButton {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nextButton {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightboxCounter {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .section {
+    --image-width: 360px;
+    --image-height: 230px;
+    --slant: 36px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .section {
+    --image-width: 250px;
+    --image-height: 170px;
+    --image-gap: 8px;
+    --row-gap: 8px;
+    --slant: 25px;
+
+    padding: 32px 0 26px;
+  }
+
+  .container {
+    padding-inline: 40px;
+  }
+
+  .header {
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .heading {
+    font-size: clamp(30px, 4.1vw, 40px);
+  }
+
+  .introduction {
+    padding-left: 0;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .introTitle {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   SMALL TABLET
+========================================== */
+
+@media (max-width: 767px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 15px;
+  }
+
+  .introduction {
+    max-width: 550px;
+  }
+
+  .eyebrow {
+    margin-bottom: 13px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 639px) {
+  .section {
+    --image-width: 190px;
+    --image-height: 135px;
+    --image-gap: 6px;
+    --row-gap: 7px;
+    --slant: 19px;
+
+    padding: 25px 0 22px;
+    scroll-margin-top: 90px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+    gap: 13px;
+  }
+
+  .heading {
+    font-size: clamp(29px, 8vw, 37px);
+    line-height: 1.15;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .eyebrowLine {
+    width: 24px;
+  }
+
+  .introTitle {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .marqueeWindow {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 3%,
+      #000 97%,
+      transparent
+    );
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 3%,
+      #000 97%,
+      transparent
+    );
+  }
+
+  .galleryFooter {
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .footerCaption {
+    font-size: 8px;
+    letter-spacing: 0.09em;
+    line-height: 1.5;
+  }
+
+  .imageCount {
+    display: none;
+  }
+
+  .expandIcon {
+    display: none;
+  }
+
+  .lightboxContent {
+    width: 94vw;
+    height: 75vh;
+    height: 75dvh;
+  }
+
+  .navigationButton {
+    top: auto;
+    bottom: -50px;
+    transform: none;
+  }
+
+  .previousButton {
+    left: 10px;
+  }
+
+  .nextButton {
+    right: 10px;
+  }
+
+  .closeButton {
+    top: -50px;
+  }
+
+  .lightboxCounter {
+    bottom: -34px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .marqueeWindow {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .imageGroup:nth-child(2) {
+    display: none;
+  }
+
+  .galleryImage,
+  .imageOverlay,
+  .expandIcon {
+    transition: none;
+  }
+
+  .imageCard:hover .galleryImage {
+    transform: none;
+  }
+
+  .pauseButton {
+    display: none;
+  }
+}
