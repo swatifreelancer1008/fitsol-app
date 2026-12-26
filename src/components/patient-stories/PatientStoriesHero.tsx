@@ -29,15 +29,15 @@ const defaultImages: [
   PatientImage
 ] = [
   {
-    src: "/testimonial/rashmi-gallery.png",
+    src: "/testimonial/sandhu-gallery.png",
     alt: "FitSol patient portrait",
   },
   {
-    src: "/testimonial/siddhant-gallery.png",
+    src: "/testimonial/maryKom.png",
     alt: "Patient at FitSol sports medicine clinic",
   },
   {
-    src: "/testimonial/venuja-gallery.png",
+    src: "/testimonial/ashish-gallery.png",
     alt: "FitSol rehabilitation patient portrait",
   },
 ];

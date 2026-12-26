@@ -167,10 +167,7 @@ export default function HomeTestimonials() {
 
               <p className="mt-3 max-w-[440px] text-[12px] leading-[1.8] text-[#c4d8cd] sm:text-[13px] lg:mt-4 lg:text-sm">
 
-                Discover personal stories of recovery,
-                resilience and rediscovering movement
-                through sports medicine and
-                rehabilitation at FitSol.
+                Hear how athletes, runners, and everyday patients recovered from injury and returned to pain-free movement at FitSol Clinic.
 
               </p>
 

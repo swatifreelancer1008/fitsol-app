@@ -23,7 +23,7 @@ const footerGroups = [
       { href: "/services", label: "Our services" },
       { href: "/wellness-program", label: "Wellness programs" },
       { href: "/testimonials", label: "Patient stories" },
-      { href: "/blog", label: "Blog" },
+      { href: "/fitsol-talk", label: "FitSol Talks" },
     ],
   },
   {

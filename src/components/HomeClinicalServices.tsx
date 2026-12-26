@@ -19,8 +19,7 @@ const services = [
     category: "Recovery & performance",
     title: "Sports Medicine.",
     tagline: "Recover. Perform. Excel.",
-    description:
-      "Specialist care for sports injuries, injury prevention and a confident return to physical activity.",
+    description: "One-on-one care for fresh sports injuries, overuse pain, injury prevention, and safe return-to-play plans for athletes at every level.",
     href: "/services/sports-medicine",
     image: "/sports-medicine.png",
     imageAlt: "Athlete demonstrating dynamic movement",
@@ -33,8 +32,7 @@ const services = [
     category: "Mobility & independence",
     title: "Orthopaedic Rehabilitation.",
     tagline: "Restore. Rebuild. Rediscover.",
-    description:
-      "Personalised rehabilitation for joint pain, post-surgical recovery and everyday mobility.",
+    description: "Guided rehab for joint pain, post-surgery recovery, stiffness, and everyday injuries-so you can walk, lift, and move with confidence again.",
     href: "/services/orthopaedic-rehabilitation",
     image: "/orthopaedic-rehabilitation.png",
     imageAlt: "Illustration of functional rehabilitation movement",
@@ -101,7 +99,7 @@ export default function HomeClinicalServices() {
                   sm:text-[10px]
                 "
               >
-                Our clinical specialities
+                HOW WE HELP
               </span>
             </div>
 
@@ -120,7 +118,7 @@ export default function HomeClinicalServices() {
                 xl:text-[52px]
               "
             >
-              Specialised care.
+              Clear answers.
 
               <span
                 className="
@@ -135,7 +133,7 @@ export default function HomeClinicalServices() {
                   text-transparent
                 "
               >
-                Better movement.
+                Focused recovery.
               </span>
             </h2>
           </div>
@@ -280,6 +278,11 @@ export default function HomeClinicalServices() {
                       src={service.image}
                       alt={service.imageAlt}
                       fill
+                      loading={
+                        service.image === "/sports-medicine.png"
+                          ? "eager"
+                          : "lazy"
+                      }
                       sizes="
                         (max-width: 767px) 50vw,
                         26vw
@@ -407,15 +410,15 @@ export default function HomeClinicalServices() {
                     className={`
                       mt-4
 
-                      text-[27px]
+                      text-[20px]
                       font-medium
                       leading-[1.04]
                       tracking-[-0.05em]
 
-                      sm:text-[32px]
-                      md:text-[29px]
-                      lg:text-[34px]
-                      xl:text-[39px]
+                      sm:text-[26px]
+                      md:text-[22px]
+                      lg:text-[28px]
+                      xl:text-[30px]
 
                       ${
                         isDark

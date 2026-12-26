@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Patient Testimonials",
   description:
     "Read patient experiences and recovery stories from FitSol physiotherapy and wellness care.",
+  alternates: {
+    canonical: "/testimonials",
+  },
 };
 
 

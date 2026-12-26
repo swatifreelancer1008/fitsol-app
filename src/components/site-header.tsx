@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 import CTAButton from "./CTAButton";
+import TopBar from "./TopBar";
 
 /* =========================================
    TYPES
@@ -60,8 +61,8 @@ const navigation = [
     label: "Patient Stories",
   },
   {
-    href: "/blog",
-    label: "Blog",
+    href: "/fitsol-talk",
+    label: "FitSol Talks",
   },
 ];
 
@@ -391,976 +392,419 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header
-      ref={headerRef}
-      className="
-        sticky top-0 z-50
-        w-full
-
-        border-b border-[#e3e9e2]
-
-        bg-white/95
-        backdrop-blur-md
-
-        shadow-[0_2px_12px_rgba(24,62,52,0.04)]
-      "
-    >
-      {/* ===================================
-          MAIN HEADER ROW
-      ==================================== */}
-
-      <div
+    <>
+      <TopBar />
+      <header
+        ref={headerRef}
         className="
-          mx-auto flex
-          h-[76px] max-w-[1360px]
+          sticky top-0 z-50
+          w-full
 
-          items-center
-          justify-between
+          border-b border-[#e3e9e2]
 
-          gap-3
+          bg-white/95
+          backdrop-blur-md
 
-          px-5 sm:px-7 lg:px-9
+          shadow-[0_2px_12px_rgba(24,62,52,0.04)]
         "
       >
-        {/* =================================
-            LEFT: LOGO & DOCTOR BRANDING
-        ================================== */}
+        {/* ===================================
+            MAIN HEADER ROW
+        ==================================== */}
 
         <div
           className="
-            flex shrink-0
-            items-center
+            mx-auto flex
+            h-[76px] max-w-[1360px]
 
-            gap-3 sm:gap-4
+            items-center
+            justify-between
+
+            gap-3
+
+            px-5 sm:px-7 lg:px-9
           "
         >
-          {/* FitSol Logo */}
-
-          <Link
-            href="/"
-            aria-label="FitSol home"
-            onClick={closeAllMenus}
-            className="
-              flex h-14 w-14 shrink-0
-              items-center justify-center
-            "
-          >
-            <Image
-              src="/fitsol-logo.png"
-              alt="FitSol Sports Medicine and Rehabilitation"
-              width={65}
-              height={65}
-              priority
-              className="
-                h-[65px] w-[65px]
-                max-w-none
-                object-contain
-              "
-            />
-          </Link>
-
-          {/* Divider */}
+          {/* =================================
+              LEFT: LOGO & DOCTOR BRANDING
+          ================================== */}
 
           <div
-            aria-hidden="true"
             className="
-              hidden h-10 w-px
-              bg-[#e1e9e1]
+              flex shrink-0
+              items-center
 
-              sm:block
-            "
-          />
-
-          {/* Doctor Branding */}
-
-          <Link
-            href="/about"
-            onClick={closeAllMenus}
-            className="
-              hidden flex-col
-              justify-center
-
-              sm:flex
+              gap-3 sm:gap-4
             "
           >
-            <span
-              className="
-                text-[18px]
-                font-bold
-                tracking-[-0.03em]
+            {/* FitSol Logo */}
 
-                text-[#1A96F0]
+            <Link
+              href="/"
+              aria-label="FitSol home"
+              onClick={closeAllMenus}
+              className="
+                flex h-14 w-14 shrink-0
+                items-center justify-center
               "
             >
-              Dr. Tarun
-            </span>
+              <Image
+                src="/fitsol-logo.png"
+                alt="FitSol Sports Medicine and Rehabilitation"
+                width={65}
+                height={65}
+                priority
+                className="
+                  h-[65px] w-[65px]
+                  max-w-none
+                  object-contain
+                "
+              />
+            </Link>
 
-            <span
+            {/* Divider */}
+
+            <div
+              aria-hidden="true"
               className="
-                text-[10px]
-                font-medium
-                leading-[1.35]
+                hidden h-10 w-px
+                bg-[#e1e9e1]
 
-                text-[#46514b]
+                sm:block
+              "
+            />
+
+            {/* Doctor Branding */}
+
+            <Link
+              href="/about"
+              onClick={closeAllMenus}
+              className="
+                hidden flex-col
+                justify-center
+
+                sm:flex
               "
             >
-              Sports Medicine &
-            </span>
+              <span
+                className="
+                  text-[18px]
+                  font-bold
+                  tracking-[-0.03em]
 
-            <span
-              className="
-                text-[10px]
-                font-medium
-                leading-[1.35]
-
-                text-[#46514b]
-              "
-            >
-              Rehabilitation Specialist
-            </span>
-          </Link>
-        </div>
-
-        {/* =================================
-            CENTER: DESKTOP NAVIGATION
-        ================================== */}
-
-        <nav
-          ref={desktopNavRef}
-          aria-label="Main navigation"
-          className="
-            hidden flex-1
-            items-center justify-center
-
-            gap-0.5
-
-            min-[1200px]:flex
-          "
-        >
-          {/* Home & About */}
-
-          {navigation
-            .slice(0, 2)
-            .map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeAllMenus}
-                aria-current={
-                  pathname === item.href
-                    ? "page"
-                    : undefined
-                }
-                className={linkClass(item.href)}
+                  text-[#1A96F0]
+                "
               >
-                {item.label}
-              </Link>
-            ))}
+                Dr. Tarun
+              </span>
 
-          {/* ===============================
-              SERVICES & WELLNESS DROPDOWNS
-          ================================ */}
+              <span
+                className="
+                  text-[10px]
+                  font-medium
+                  leading-[1.35]
 
-          {dropdowns.map((dropdown) => {
-            const isOpen =
-              desktopDropdown === dropdown.key;
+                  text-[#46514b]
+                "
+              >
+                Sports Medicine &
+              </span>
 
-            const active = isActive(
-              dropdown.href
-            );
+              <span
+                className="
+                  text-[10px]
+                  font-medium
+                  leading-[1.35]
 
-            return (
-              <div
-                key={dropdown.key}
-                className="relative"
-                onMouseEnter={() =>
-                  openDesktopDropdown(
-                    dropdown.key
-                  )
-                }
-                onMouseLeave={
-                  scheduleDropdownClose
-                }
-                onBlur={(event) => {
-                  if (
-                    !event.currentTarget.contains(
-                      event.relatedTarget
-                    )
-                  ) {
-                    scheduleDropdownClose();
+                  text-[#46514b]
+                "
+              >
+                Rehabilitation Specialist
+              </span>
+            </Link>
+          </div>
+
+          {/* =================================
+              CENTER: DESKTOP NAVIGATION
+          ================================== */}
+
+          <nav
+            ref={desktopNavRef}
+            aria-label="Main navigation"
+            className="
+              hidden flex-1
+              items-center justify-center
+
+              gap-0.5
+
+              min-[1200px]:flex
+            "
+          >
+            {/* Home & About */}
+
+            {navigation
+              .slice(0, 2)
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeAllMenus}
+                  aria-current={
+                    pathname === item.href
+                      ? "page"
+                      : undefined
                   }
-                }}
-                onFocus={clearCloseTimer}
-              >
-                {/* =========================
-                    SPLIT NAVIGATION BUTTON
-
-                    Label = Page navigation
-                    Chevron = Dropdown
-                ========================== */}
-
-                <div
-                  className={`
-                    flex items-center
-                    whitespace-nowrap
-
-                    rounded-full
-
-                    transition-colors
-                    duration-200
-
-                    ${
-                      active || isOpen
-                        ? "bg-[#edf5ef] text-[#245c4a]"
-                        : "text-[#52665f] hover:bg-[#f4f7f3] hover:text-[#183e34]"
-                    }
-                  `}
+                  className={linkClass(item.href)}
                 >
-                  {/* Clickable Page Label */}
+                  {item.label}
+                </Link>
+              ))}
 
-                  {dropdown.key === "services" ? (
-<button type="button" aria-expanded={isOpen} aria-controls={`desktop-${dropdown.key}-menu`} onClick={() => openDesktopDropdown(dropdown.key)} className="
-                      rounded-l-full
+            {/* ===============================
+                SERVICES & WELLNESS DROPDOWNS
+            ================================ */}
 
-                      py-2.5 pl-3 pr-1
+            {dropdowns.map((dropdown) => {
+              const isOpen =
+                desktopDropdown === dropdown.key;
 
-                      text-[13px]
-                      font-semibold
+              const active = isActive(
+                dropdown.href
+              );
 
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-[#149DDB]
-                     cursor-pointer">{dropdown.label}</button>
-) : (
-<Link
-                    href={dropdown.href}
-                    onClick={closeAllMenus}
-                    aria-current={
-                      pathname === dropdown.href
-                        ? "page"
-                        : undefined
-                    }
-                    className="
-                      rounded-l-full
-
-                      py-2.5 pl-3 pr-1
-
-                      text-[13px]
-                      font-semibold
-
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-[#149DDB]
-                    "
-                  >
-                    {dropdown.label}
-                  </Link>
-)}
-
-                  {/* Independent Dropdown Arrow */}
-
-                  <button
-                    ref={
-                      dropdown.key === "services"
-                        ? servicesButtonRef
-                        : wellnessButtonRef
-                    }
-                    type="button"
-                    aria-label={`Toggle ${dropdown.label} menu`}
-                    aria-expanded={isOpen}
-                    aria-controls={`desktop-${dropdown.key}-menu`}
-                    onClick={() => {
-                      clearCloseTimer();
-
-                      setDesktopDropdown(
-                        (current) =>
-                          current === dropdown.key
-                            ? null
-                            : dropdown.key
-                      );
-                    }}
-                    className="
-                      flex items-center
-                      justify-center
-
-                      self-stretch
-
-                      rounded-r-full
-
-                      py-2.5 pl-1 pr-2.5
-
-                      transition-colors
-
-                      hover:text-[#087F91]
-
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-[#149DDB]
-                    "
-                  >
-                    <ChevronDown
-                      size={14}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                      className={`
-                        transition-transform
-                        duration-300
-
-                        ${
-                          isOpen
-                            ? "rotate-180"
-                            : ""
-                        }
-                      `}
-                    />
-                  </button>
-                </div>
-
-                {/* =========================
-                    DESKTOP DROPDOWN PANEL
-                ========================== */}
-
+              return (
                 <div
-                  id={`desktop-${dropdown.key}-menu`}
-                  inert={!isOpen}
-                  aria-hidden={!isOpen}
-                  className={`
-                    absolute left-1/2 top-full
-                    z-50
-
-                    w-[350px]
-                    -translate-x-1/2
-
-                    pt-3
-
-                    transition-[opacity,transform,visibility]
-                    duration-300
-
-                    ease-[cubic-bezier(0.22,1,0.36,1)]
-
-                    motion-reduce:transition-none
-
-                    ${
-                      isOpen
-                        ? "visible translate-y-0 opacity-100"
-                        : "invisible pointer-events-none translate-y-2 opacity-0"
+                  key={dropdown.key}
+                  className="relative"
+                  onMouseEnter={() =>
+                    openDesktopDropdown(
+                      dropdown.key
+                    )
+                  }
+                  onMouseLeave={
+                    scheduleDropdownClose
+                  }
+                  onBlur={(event) => {
+                    if (
+                      !event.currentTarget.contains(
+                        event.relatedTarget
+                      )
+                    ) {
+                      scheduleDropdownClose();
                     }
-                  `}
+                  }}
+                  onFocus={clearCloseTimer}
                 >
-                  {/* Inner Panel */}
+                  {/* =========================
+                      SPLIT NAVIGATION BUTTON
+
+                      Label = Page navigation
+                      Chevron = Dropdown
+                  ========================== */}
 
                   <div
-                    className="
-                      overflow-hidden
+                    className={`
+                      flex items-center
+                      whitespace-nowrap
 
-                      rounded-2xl
-                      border border-[#e3e9e2]
+                      rounded-full
 
-                      bg-white p-3
+                      transition-colors
+                      duration-200
 
-                      shadow-[0_18px_50px_rgba(24,62,52,0.14)]
-                    "
+                      ${
+                        active || isOpen
+                          ? "bg-[#edf5ef] text-[#245c4a]"
+                          : "text-[#52665f] hover:bg-[#f4f7f3] hover:text-[#183e34]"
+                      }
+                    `}
                   >
-                    {/* Dropdown Introduction */}
+                    {/* Clickable Page Label */}
 
-                    <div className="px-3 pb-3 pt-2">
-                      <p
-                        className="
-                          text-[11px]
-                          font-bold uppercase
+                    {dropdown.key === "services" ? (
+  <button type="button" aria-expanded={isOpen} aria-controls={`desktop-${dropdown.key}-menu`} onClick={() => openDesktopDropdown(dropdown.key)} className="
+                        rounded-l-full
 
-                          tracking-[0.14em]
+                        py-2.5 pl-3 pr-1
 
-                          text-[#245c4a]
-                        "
-                      >
-                        {dropdown.heading}
-                      </p>
+                        text-[13px]
+                        font-semibold
 
-                      <p
-                        className="
-                          mt-1 text-xs
-                          leading-relaxed
-
-                          text-[#64777a]
-                        "
-                      >
-                        {dropdown.description}
-                      </p>
-                    </div>
-
-                    {/* Dropdown Links */}
-
-                    <div
-                      className="
-                        flex flex-col gap-0.5
-                      "
-                    >
-                      {dropdown.items.map(
-                        (item, index) => {
-                          const itemActive =
-                            isActive(item.href);
-
-                          return (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              onClick={closeAllMenus}
-                              aria-current={
-                                pathname === item.href
-                                  ? "page"
-                                  : undefined
-                              }
-                              className={`
-                                group flex
-                                items-center
-                                justify-between
-
-                                gap-3
-
-                                rounded-xl
-                                px-3 py-3
-
-                                transition-colors
-                                duration-200
-
-                                focus-visible:outline-none
-                                focus-visible:ring-2
-                                focus-visible:ring-[#149DDB]
-
-                                ${
-                                  itemActive
-                                    ? "bg-[#edf5ef]"
-                                    : "hover:bg-[#f0f8f6]"
-                                }
-                              `}
-                            >
-                              <span
-                                className="
-                                  flex items-start
-                                  gap-3
-                                "
-                              >
-                                {/* Item Number */}
-
-                                <span
-                                  className="
-                                    mt-0.5
-                                    shrink-0
-
-                                    text-[11px]
-                                    font-bold
-
-                                    text-[#149DDB]
-                                  "
-                                >
-                                  {String(
-                                    index + 1
-                                  ).padStart(2, "0")}
-                                </span>
-
-                                {/* Item Details */}
-
-                                <span>
-                                  <span
-                                    className="
-                                      block
-                                      text-sm
-                                      font-semibold
-
-                                      text-[#183e34]
-                                    "
-                                  >
-                                    {item.label}
-                                  </span>
-
-                                  <span
-                                    className="
-                                      mt-1 block
-
-                                      text-xs
-                                      leading-relaxed
-
-                                      text-[#64777a]
-                                    "
-                                  >
-                                    {item.description}
-                                  </span>
-                                </span>
-                              </span>
-
-                              <ArrowUpRight
-                                size={15}
-                                strokeWidth={1.7}
-                                aria-hidden="true"
-                                className="
-                                  shrink-0
-
-                                  text-[#245c4a]
-
-                                  transition-transform
-                                  duration-300
-
-                                  group-hover:translate-x-0.5
-                                  group-hover:-translate-y-0.5
-                                "
-                              />
-                            </Link>
-                          );
-                        }
-                      )}
-                    </div>
-
-                    {/* View All Link */}
-
-                    {dropdown.key !== "services" && (
-<Link
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[#149DDB]
+                      cursor-pointer">{dropdown.label}</button>
+  ) : (
+  <Link
                       href={dropdown.href}
                       onClick={closeAllMenus}
+                      aria-current={
+                        pathname === dropdown.href
+                          ? "page"
+                          : undefined
+                      }
                       className="
-                        group mt-2 flex
-                        items-center
-                        justify-between
+                        rounded-l-full
 
-                        border-t
-                        border-[#e3e9e2]
+                        py-2.5 pl-3 pr-1
 
-                        px-3 pb-1 pt-3
+                        text-[13px]
+                        font-semibold
 
-                        text-xs font-bold
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[#149DDB]
+                      "
+                    >
+                      {dropdown.label}
+                    </Link>
+  )}
 
-                        text-[#245c4a]
+                    {/* Independent Dropdown Arrow */}
+
+                    <button
+                      ref={
+                        dropdown.key === "services"
+                          ? servicesButtonRef
+                          : wellnessButtonRef
+                      }
+                      type="button"
+                      aria-label={`Toggle ${dropdown.label} menu`}
+                      aria-expanded={isOpen}
+                      aria-controls={`desktop-${dropdown.key}-menu`}
+                      onClick={() => {
+                        clearCloseTimer();
+
+                        setDesktopDropdown(
+                          (current) =>
+                            current === dropdown.key
+                              ? null
+                              : dropdown.key
+                        );
+                      }}
+                      className="
+                        flex items-center
+                        justify-center
+
+                        self-stretch
+
+                        rounded-r-full
+
+                        py-2.5 pl-1 pr-2.5
 
                         transition-colors
 
                         hover:text-[#087F91]
+
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[#149DDB]
                       "
                     >
-                      {dropdown.footerLabel}
-
-                      <ArrowUpRight
+                      <ChevronDown
                         size={14}
+                        strokeWidth={1.8}
                         aria-hidden="true"
-                        className="
+                        className={`
                           transition-transform
                           duration-300
 
-                          group-hover:translate-x-0.5
-                          group-hover:-translate-y-0.5
-                        "
+                          ${
+                            isOpen
+                              ? "rotate-180"
+                              : ""
+                          }
+                        `}
                       />
-                    </Link>
-)}
+                    </button>
                   </div>
-                </div>
-              </div>
-            );
-          })}
 
-          {/* Patient Stories & Blog */}
+                  {/* =========================
+                      DESKTOP DROPDOWN PANEL
+                  ========================== */}
 
-          {navigation
-            .slice(2)
-            .map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeAllMenus}
-                aria-current={
-                  pathname === item.href
-                    ? "page"
-                    : undefined
-                }
-                className={linkClass(item.href)}
-              >
-                {item.label}
-              </Link>
-            ))}
-        </nav>
+                  <div
+                    id={`desktop-${dropdown.key}-menu`}
+                    inert={!isOpen}
+                    aria-hidden={!isOpen}
+                    className={`
+                      absolute left-1/2 top-full
+                      z-50
 
-        {/* =================================
-            RIGHT: CONSULTATION CTA
-        ================================== */}
+                      w-[350px]
+                      -translate-x-1/2
 
-        <div
-          className="
-            hidden shrink-0
+                      pt-3
 
-            min-[1200px]:block
-          "
-        >
-          <CTAButton
-            href="/contact"
-            text="Book a consultation"
-            variant="solid"
-            bgColor="#EE135B"
-            size="sm"
-            rounded="rounded-full"
-            className="
-              shadow-none
-              hover:shadow-none
-              hover:-translate-y-0.5
-            "
-          />
-        </div>
+                      transition-[opacity,transform,visibility]
+                      duration-300
 
-        {/* =================================
-            MOBILE & TABLET MENU TOGGLE
-        ================================== */}
+                      ease-[cubic-bezier(0.22,1,0.36,1)]
 
-        <button
-          ref={mobileButtonRef}
-          type="button"
-          onClick={() => {
-            clearCloseTimer();
-            setDesktopDropdown(null);
+                      motion-reduce:transition-none
 
-            if (mobileOpen) {
-              setMobileDropdown(null);
-            }
-
-            setMobileOpen(!mobileOpen);
-          }}
-          aria-label={
-            mobileOpen
-              ? "Close navigation"
-              : "Open navigation"
-          }
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          className="
-            flex h-10 w-10 shrink-0
-            items-center justify-center
-
-            rounded-full
-
-            border border-[#e1e9e1]
-
-            bg-[#f7f8f4]
-            text-[#183e34]
-
-            transition-colors
-            duration-200
-
-            hover:bg-[#edf5ef]
-
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-[#149DDB]
-
-            min-[1200px]:hidden
-          "
-        >
-          {mobileOpen ? (
-            <X size={23} aria-hidden="true" />
-          ) : (
-            <Menu size={23} aria-hidden="true" />
-          )}
-        </button>
-      </div>
-
-      {/* ===================================
-          MOBILE & TABLET NAVIGATION
-      ==================================== */}
-
-      <div
-        id="mobile-navigation"
-        inert={!mobileOpen}
-        aria-hidden={!mobileOpen}
-        className={`
-          grid
-
-          transition-[grid-template-rows,opacity,visibility]
-          duration-300
-
-          ease-[cubic-bezier(0.22,1,0.36,1)]
-
-          motion-reduce:transition-none
-
-          min-[1200px]:hidden
-
-          ${
-            mobileOpen
-              ? "visible grid-rows-[1fr] opacity-100"
-              : "invisible grid-rows-[0fr] opacity-0"
-          }
-        `}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <div
-            className="
-              max-h-[calc(100dvh-76px)]
-              overflow-y-auto
-              overscroll-contain
-
-              border-t border-[#e3e9e2]
-
-              bg-white
-
-              px-5 py-4
-              sm:px-7
-
-              shadow-[0_16px_30px_rgba(24,62,52,0.08)]
-            "
-          >
-            {/* =============================
-                MOBILE DOCTOR BRANDING
-            ============================== */}
-
-            <div
-              className="
-                mb-4 flex
-                items-center gap-3
-
-                rounded-2xl
-
-                bg-[#f3f7f1]
-
-                p-3.5
-              "
-            >
-              <div
-                className="
-                  relative
-                  h-11 w-11 shrink-0
-                "
-              >
-                <Image
-                  src="/fitsol-logo.png"
-                  alt="FitSol"
-                  fill
-                  sizes="44px"
-                  className="object-contain"
-                />
-              </div>
-
-              <div>
-                <p
-                  className="
-                    font-bold
-                    text-[#183e34]
-                  "
-                >
-                  Dr. Tarun
-                </p>
-
-                <p
-                  className="
-                    text-xs
-                    leading-relaxed
-
-                    text-[#718078]
-                  "
-                >
-                  Sports Medicine &
-                  Rehabilitation Specialist
-                </p>
-              </div>
-            </div>
-
-            {/* =============================
-                MOBILE NAVIGATION LINKS
-            ============================== */}
-
-            <nav
-              aria-label="Mobile navigation"
-              className="
-                flex flex-col gap-1
-              "
-            >
-              {/* Home & About */}
-
-              {navigation
-                .slice(0, 2)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeAllMenus}
-                    aria-current={
-                      pathname === item.href
-                        ? "page"
-                        : undefined
-                    }
-                    className={mobileLinkClass(
-                      item.href
-                    )}
+                      ${
+                        isOpen
+                          ? "visible translate-y-0 opacity-100"
+                          : "invisible pointer-events-none translate-y-2 opacity-0"
+                      }
+                    `}
                   >
-                    {item.label}
-                  </Link>
-                ))}
-
-              {/* ===========================
-                  MOBILE DROPDOWN GROUPS
-              ============================ */}
-
-              {dropdowns.map((dropdown) => {
-                const isOpen =
-                  mobileDropdown === dropdown.key;
-
-                const active = isActive(
-                  dropdown.href
-                );
-
-                return (
-                  <div key={dropdown.key}>
-                    {/* Split Navigation Row */}
+                    {/* Inner Panel */}
 
                     <div
-                      className={`
-                        flex items-center
-                        justify-between
-
+                      className="
                         overflow-hidden
-                        rounded-xl
 
-                        transition-colors
-                        duration-200
+                        rounded-2xl
+                        border border-[#e3e9e2]
 
-                        ${
-                          active || isOpen
-                            ? "bg-[#edf5ef] text-[#245c4a]"
-                            : "text-[#52665f] hover:bg-[#f4f7f3]"
-                        }
-                      `}
+                        bg-white p-3
+
+                        shadow-[0_18px_50px_rgba(24,62,52,0.14)]
+                      "
                     >
-                      {/* Page Link */}
+                      {/* Dropdown Introduction */}
 
-                      {dropdown.key === "services" ? (
-<button type="button" aria-expanded={isOpen} aria-controls={`mobile-${dropdown.key}-menu`} onClick={() => setMobileDropdown((current) => current === dropdown.key ? null : dropdown.key)} className="
-                          flex-1
-
-                          px-4 py-3
-
-                          text-sm font-semibold
-
-                          focus-visible:outline-none
-                          focus-visible:ring-2
-                          focus-visible:ring-inset
-                          focus-visible:ring-[#149DDB]
-                         text-left cursor-pointer">{dropdown.label}</button>
-) : (
-<Link
-                        href={dropdown.href}
-                        onClick={closeAllMenus}
-                        aria-current={
-                          pathname === dropdown.href
-                            ? "page"
-                            : undefined
-                        }
-                        className="
-                          flex-1
-
-                          px-4 py-3
-
-                          text-sm font-semibold
-
-                          focus-visible:outline-none
-                          focus-visible:ring-2
-                          focus-visible:ring-inset
-                          focus-visible:ring-[#149DDB]
-                        "
-                      >
-                        {dropdown.label}
-                      </Link>
-)}
-
-                      {/* Separate Dropdown Arrow */}
-
-                      <button
-                        type="button"
-                        aria-label={`Toggle ${dropdown.label} menu`}
-                        aria-expanded={isOpen}
-                        aria-controls={`mobile-${dropdown.key}-menu`}
-                        onClick={() =>
-                          setMobileDropdown(
-                            (current) =>
-                              current === dropdown.key
-                                ? null
-                                : dropdown.key
-                          )
-                        }
-                        className="
-                          flex min-h-[44px]
-                          w-12 shrink-0
-
-                          items-center
-                          justify-center
-
-                          border-l
-                          border-[#245c4a]/10
-
-                          transition-colors
-
-                          hover:bg-[#dfeee4]
-
-                          focus-visible:outline-none
-                          focus-visible:ring-2
-                          focus-visible:ring-inset
-                          focus-visible:ring-[#149DDB]
-                        "
-                      >
-                        <ChevronDown
-                          size={17}
-                          strokeWidth={1.8}
-                          aria-hidden="true"
-                          className={`
-                            transition-transform
-                            duration-300
-
-                            ${
-                              isOpen
-                                ? "rotate-180"
-                                : ""
-                            }
-                          `}
-                        />
-                      </button>
-                    </div>
-
-                    {/* Animated Mobile Accordion */}
-
-                    <div
-                      id={`mobile-${dropdown.key}-menu`}
-                      inert={!isOpen}
-                      aria-hidden={!isOpen}
-                      className={`
-                        grid
-
-                        transition-[grid-template-rows,opacity,visibility]
-                        duration-300
-
-                        ease-[cubic-bezier(0.22,1,0.36,1)]
-
-                        motion-reduce:transition-none
-
-                        ${
-                          isOpen
-                            ? "visible grid-rows-[1fr] opacity-100"
-                            : "invisible grid-rows-[0fr] opacity-0"
-                        }
-                      `}
-                    >
-                      <div
-                        className="
-                          min-h-0 overflow-hidden
-                        "
-                      >
-                        <div
+                      <div className="px-3 pb-3 pt-2">
+                        <p
                           className="
-                            my-2 ml-4
+                            text-[11px]
+                            font-bold uppercase
 
-                            flex flex-col
-                            gap-0.5
+                            tracking-[0.14em]
 
-                            border-l-2
-                            border-[#dce8dc]
-
-                            pl-3
+                            text-[#245c4a]
                           "
                         >
-                          {dropdown.items.map(
-                            (item) => (
+                          {dropdown.heading}
+                        </p>
+
+                        <p
+                          className="
+                            mt-1 text-xs
+                            leading-relaxed
+
+                            text-[#64777a]
+                          "
+                        >
+                          {dropdown.description}
+                        </p>
+                      </div>
+
+                      {/* Dropdown Links */}
+
+                      <div
+                        className="
+                          flex flex-col gap-0.5
+                        "
+                      >
+                        {dropdown.items.map(
+                          (item, index) => {
+                            const itemActive =
+                              isActive(item.href);
+
+                            return (
                               <Link
                                 key={item.href}
                                 href={item.href}
@@ -1377,126 +821,686 @@ export default function SiteHeader() {
 
                                   gap-3
 
-                                  rounded-lg
-
-                                  px-3 py-2.5
-
-                                  text-sm
+                                  rounded-xl
+                                  px-3 py-3
 
                                   transition-colors
                                   duration-200
 
+                                  focus-visible:outline-none
+                                  focus-visible:ring-2
+                                  focus-visible:ring-[#149DDB]
+
                                   ${
-                                    isActive(item.href)
-                                      ? "bg-[#edf5ef] font-semibold text-[#245c4a]"
-                                      : "text-[#64736d] hover:bg-[#f4f7f3] hover:text-[#245c4a]"
+                                    itemActive
+                                      ? "bg-[#edf5ef]"
+                                      : "hover:bg-[#f0f8f6]"
                                   }
                                 `}
                               >
-                                {item.label}
+                                <span
+                                  className="
+                                    flex items-start
+                                    gap-3
+                                  "
+                                >
+                                  {/* Item Number */}
+
+                                  <span
+                                    className="
+                                      mt-0.5
+                                      shrink-0
+
+                                      text-[11px]
+                                      font-bold
+
+                                      text-[#149DDB]
+                                    "
+                                  >
+                                    {String(
+                                      index + 1
+                                    ).padStart(2, "0")}
+                                  </span>
+
+                                  {/* Item Details */}
+
+                                  <span>
+                                    <span
+                                      className="
+                                        block
+                                        text-sm
+                                        font-semibold
+
+                                        text-[#183e34]
+                                      "
+                                    >
+                                      {item.label}
+                                    </span>
+
+                                    <span
+                                      className="
+                                        mt-1 block
+
+                                        text-xs
+                                        leading-relaxed
+
+                                        text-[#64777a]
+                                      "
+                                    >
+                                      {item.description}
+                                    </span>
+                                  </span>
+                                </span>
 
                                 <ArrowUpRight
-                                  size={13}
+                                  size={15}
+                                  strokeWidth={1.7}
                                   aria-hidden="true"
                                   className="
                                     shrink-0
+
                                     text-[#245c4a]
 
-                                    opacity-60
+                                    transition-transform
+                                    duration-300
 
-                                    transition-opacity
-
-                                    group-hover:opacity-100
+                                    group-hover:translate-x-0.5
+                                    group-hover:-translate-y-0.5
                                   "
                                 />
                               </Link>
-                            )
-                          )}
-
-                          {/* View All */}
-
-                          {dropdown.key !== "services" && (
-<Link
-                            href={dropdown.href}
-                            onClick={closeAllMenus}
-                            className="
-                              flex items-center
-                              justify-between
-
-                              gap-3
-
-                              rounded-lg
-
-                              px-3 py-2.5
-
-                              text-sm font-semibold
-
-                              text-[#245c4a]
-
-                              transition-colors
-
-                              hover:bg-[#f4f7f3]
-                            "
-                          >
-                            {dropdown.footerLabel}
-
-                            <ArrowUpRight
-                              size={14}
-                              aria-hidden="true"
-                            />
-                          </Link>
-)}
-                        </div>
+                            );
+                          }
+                        )}
                       </div>
+
+                      {/* View All Link */}
+
+                      {dropdown.key !== "services" && (
+  <Link
+                        href={dropdown.href}
+                        onClick={closeAllMenus}
+                        className="
+                          group mt-2 flex
+                          items-center
+                          justify-between
+
+                          border-t
+                          border-[#e3e9e2]
+
+                          px-3 pb-1 pt-3
+
+                          text-xs font-bold
+
+                          text-[#245c4a]
+
+                          transition-colors
+
+                          hover:text-[#087F91]
+                        "
+                      >
+                        {dropdown.footerLabel}
+
+                        <ArrowUpRight
+                          size={14}
+                          aria-hidden="true"
+                          className="
+                            transition-transform
+                            duration-300
+
+                            group-hover:translate-x-0.5
+                            group-hover:-translate-y-0.5
+                          "
+                        />
+                      </Link>
+  )}
                     </div>
                   </div>
-                );
-              })}
+                </div>
+              );
+            })}
 
-              {/* Patient Stories & Blog */}
+            {/* Patient Stories & Blog */}
 
-              {navigation
-                .slice(2)
-                .map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={closeAllMenus}
-                    aria-current={
-                      pathname === item.href
-                        ? "page"
-                        : undefined
-                    }
-                    className={mobileLinkClass(
-                      item.href
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-            </nav>
+            {navigation
+              .slice(2)
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeAllMenus}
+                  aria-current={
+                    pathname === item.href
+                      ? "page"
+                      : undefined
+                  }
+                  className={linkClass(item.href)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+          </nav>
 
-            {/* =============================
-                MOBILE CONSULTATION BUTTON
-            ============================== */}
+          {/* =================================
+              RIGHT: CONSULTATION CTA
+          ================================== */}
 
+          <div
+            className="
+              hidden shrink-0
+
+              min-[1200px]:block
+            "
+          >
             <CTAButton
               href="/contact"
               text="Book a consultation"
               variant="solid"
               bgColor="#EE135B"
-              fullWidth
-              rounded="rounded-xl"
+              size="sm"
+              rounded="rounded-full"
               className="
-                mt-4
-
                 shadow-none
                 hover:shadow-none
+                hover:-translate-y-0.5
               "
             />
           </div>
+
+          {/* =================================
+              MOBILE & TABLET MENU TOGGLE
+          ================================== */}
+
+          <button
+            ref={mobileButtonRef}
+            type="button"
+            onClick={() => {
+              clearCloseTimer();
+              setDesktopDropdown(null);
+
+              if (mobileOpen) {
+                setMobileDropdown(null);
+              }
+
+              setMobileOpen(!mobileOpen);
+            }}
+            aria-label={
+              mobileOpen
+                ? "Close navigation"
+                : "Open navigation"
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            className="
+              flex h-10 w-10 shrink-0
+              items-center justify-center
+
+              rounded-full
+
+              border border-[#e1e9e1]
+
+              bg-[#f7f8f4]
+              text-[#183e34]
+
+              transition-colors
+              duration-200
+
+              hover:bg-[#edf5ef]
+
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-[#149DDB]
+
+              min-[1200px]:hidden
+            "
+          >
+            {mobileOpen ? (
+              <X size={23} aria-hidden="true" />
+            ) : (
+              <Menu size={23} aria-hidden="true" />
+            )}
+          </button>
         </div>
-      </div>
-    </header>
+
+        {/* ===================================
+            MOBILE & TABLET NAVIGATION
+        ==================================== */}
+
+        <div
+          id="mobile-navigation"
+          inert={!mobileOpen}
+          aria-hidden={!mobileOpen}
+          className={`
+            grid
+
+            transition-[grid-template-rows,opacity,visibility]
+            duration-300
+
+            ease-[cubic-bezier(0.22,1,0.36,1)]
+
+            motion-reduce:transition-none
+
+            min-[1200px]:hidden
+
+            ${
+              mobileOpen
+                ? "visible grid-rows-[1fr] opacity-100"
+                : "invisible grid-rows-[0fr] opacity-0"
+            }
+          `}
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div
+              className="
+                max-h-[calc(100dvh-76px)]
+                overflow-y-auto
+                overscroll-contain
+
+                border-t border-[#e3e9e2]
+
+                bg-white
+
+                px-5 py-4
+                sm:px-7
+
+                shadow-[0_16px_30px_rgba(24,62,52,0.08)]
+              "
+            >
+              {/* =============================
+                  MOBILE DOCTOR BRANDING
+              ============================== */}
+
+              <div
+                className="
+                  mb-4 flex
+                  items-center gap-3
+
+                  rounded-2xl
+
+                  bg-[#f3f7f1]
+
+                  p-3.5
+                "
+              >
+                <div
+                  className="
+                    relative
+                    h-11 w-11 shrink-0
+                  "
+                >
+                  <Image
+                    src="/fitsol-logo.png"
+                    alt="FitSol"
+                    fill
+                    sizes="44px"
+                    className="object-contain"
+                  />
+                </div>
+
+                <div>
+                  <p
+                    className="
+                      font-bold
+                      text-[#183e34]
+                    "
+                  >
+                    Dr. Tarun
+                  </p>
+
+                  <p
+                    className="
+                      text-xs
+                      leading-relaxed
+
+                      text-[#718078]
+                    "
+                  >
+                    Sports Medicine &
+                    Rehabilitation Specialist
+                  </p>
+                </div>
+              </div>
+
+              {/* =============================
+                  MOBILE NAVIGATION LINKS
+              ============================== */}
+
+              <nav
+                aria-label="Mobile navigation"
+                className="
+                  flex flex-col gap-1
+                "
+              >
+                {/* Home & About */}
+
+                {navigation
+                  .slice(0, 2)
+                  .map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeAllMenus}
+                      aria-current={
+                        pathname === item.href
+                          ? "page"
+                          : undefined
+                      }
+                      className={mobileLinkClass(
+                        item.href
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+
+                {/* ===========================
+                    MOBILE DROPDOWN GROUPS
+                ============================ */}
+
+                {dropdowns.map((dropdown) => {
+                  const isOpen =
+                    mobileDropdown === dropdown.key;
+
+                  const active = isActive(
+                    dropdown.href
+                  );
+
+                  return (
+                    <div key={dropdown.key}>
+                      {/* Split Navigation Row */}
+
+                      <div
+                        className={`
+                          flex items-center
+                          justify-between
+
+                          overflow-hidden
+                          rounded-xl
+
+                          transition-colors
+                          duration-200
+
+                          ${
+                            active || isOpen
+                              ? "bg-[#edf5ef] text-[#245c4a]"
+                              : "text-[#52665f] hover:bg-[#f4f7f3]"
+                          }
+                        `}
+                      >
+                        {/* Page Link */}
+
+                        {dropdown.key === "services" ? (
+  <button type="button" aria-expanded={isOpen} aria-controls={`mobile-${dropdown.key}-menu`} onClick={() => setMobileDropdown((current) => current === dropdown.key ? null : dropdown.key)} className="
+                            flex-1
+
+                            px-4 py-3
+
+                            text-sm font-semibold
+
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-inset
+                            focus-visible:ring-[#149DDB]
+                          text-left cursor-pointer">{dropdown.label}</button>
+  ) : (
+  <Link
+                          href={dropdown.href}
+                          onClick={closeAllMenus}
+                          aria-current={
+                            pathname === dropdown.href
+                              ? "page"
+                              : undefined
+                          }
+                          className="
+                            flex-1
+
+                            px-4 py-3
+
+                            text-sm font-semibold
+
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-inset
+                            focus-visible:ring-[#149DDB]
+                          "
+                        >
+                          {dropdown.label}
+                        </Link>
+  )}
+
+                        {/* Separate Dropdown Arrow */}
+
+                        <button
+                          type="button"
+                          aria-label={`Toggle ${dropdown.label} menu`}
+                          aria-expanded={isOpen}
+                          aria-controls={`mobile-${dropdown.key}-menu`}
+                          onClick={() =>
+                            setMobileDropdown(
+                              (current) =>
+                                current === dropdown.key
+                                  ? null
+                                  : dropdown.key
+                            )
+                          }
+                          className="
+                            flex min-h-[44px]
+                            w-12 shrink-0
+
+                            items-center
+                            justify-center
+
+                            border-l
+                            border-[#245c4a]/10
+
+                            transition-colors
+
+                            hover:bg-[#dfeee4]
+
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-inset
+                            focus-visible:ring-[#149DDB]
+                          "
+                        >
+                          <ChevronDown
+                            size={17}
+                            strokeWidth={1.8}
+                            aria-hidden="true"
+                            className={`
+                              transition-transform
+                              duration-300
+
+                              ${
+                                isOpen
+                                  ? "rotate-180"
+                                  : ""
+                              }
+                            `}
+                          />
+                        </button>
+                      </div>
+
+                      {/* Animated Mobile Accordion */}
+
+                      <div
+                        id={`mobile-${dropdown.key}-menu`}
+                        inert={!isOpen}
+                        aria-hidden={!isOpen}
+                        className={`
+                          grid
+
+                          transition-[grid-template-rows,opacity,visibility]
+                          duration-300
+
+                          ease-[cubic-bezier(0.22,1,0.36,1)]
+
+                          motion-reduce:transition-none
+
+                          ${
+                            isOpen
+                              ? "visible grid-rows-[1fr] opacity-100"
+                              : "invisible grid-rows-[0fr] opacity-0"
+                          }
+                        `}
+                      >
+                        <div
+                          className="
+                            min-h-0 overflow-hidden
+                          "
+                        >
+                          <div
+                            className="
+                              my-2 ml-4
+
+                              flex flex-col
+                              gap-0.5
+
+                              border-l-2
+                              border-[#dce8dc]
+
+                              pl-3
+                            "
+                          >
+                            {dropdown.items.map(
+                              (item) => (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={closeAllMenus}
+                                  aria-current={
+                                    pathname === item.href
+                                      ? "page"
+                                      : undefined
+                                  }
+                                  className={`
+                                    group flex
+                                    items-center
+                                    justify-between
+
+                                    gap-3
+
+                                    rounded-lg
+
+                                    px-3 py-2.5
+
+                                    text-sm
+
+                                    transition-colors
+                                    duration-200
+
+                                    ${
+                                      isActive(item.href)
+                                        ? "bg-[#edf5ef] font-semibold text-[#245c4a]"
+                                        : "text-[#64736d] hover:bg-[#f4f7f3] hover:text-[#245c4a]"
+                                    }
+                                  `}
+                                >
+                                  {item.label}
+
+                                  <ArrowUpRight
+                                    size={13}
+                                    aria-hidden="true"
+                                    className="
+                                      shrink-0
+                                      text-[#245c4a]
+
+                                      opacity-60
+
+                                      transition-opacity
+
+                                      group-hover:opacity-100
+                                    "
+                                  />
+                                </Link>
+                              )
+                            )}
+
+                            {/* View All */}
+
+                            {dropdown.key !== "services" && (
+  <Link
+                              href={dropdown.href}
+                              onClick={closeAllMenus}
+                              className="
+                                flex items-center
+                                justify-between
+
+                                gap-3
+
+                                rounded-lg
+
+                                px-3 py-2.5
+
+                                text-sm font-semibold
+
+                                text-[#245c4a]
+
+                                transition-colors
+
+                                hover:bg-[#f4f7f3]
+                              "
+                            >
+                              {dropdown.footerLabel}
+
+                              <ArrowUpRight
+                                size={14}
+                                aria-hidden="true"
+                              />
+                            </Link>
+  )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Patient Stories & Blog */}
+
+                {navigation
+                  .slice(2)
+                  .map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeAllMenus}
+                      aria-current={
+                        pathname === item.href
+                          ? "page"
+                          : undefined
+                      }
+                      className={mobileLinkClass(
+                        item.href
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+              </nav>
+
+              {/* =============================
+                  MOBILE CONSULTATION BUTTON
+              ============================== */}
+
+              <CTAButton
+                href="/contact"
+                text="Book a consultation"
+                variant="solid"
+                bgColor="#EE135B"
+                fullWidth
+                rounded="rounded-xl"
+                className="
+                  mt-4
+
+                  shadow-none
+                  hover:shadow-none
+                "
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }
